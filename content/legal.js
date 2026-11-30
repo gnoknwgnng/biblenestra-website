@@ -19,7 +19,7 @@
 // Mini markup used below: a string is a paragraph; { h3 }, { ul: [...] }, { note } (highlighted box) and
 // { table: [[head…], [row…]…] }. Inline: **bold** and [text](url). Keep it plain English.
 
-export const LEGAL_LAST_UPDATED = '20 November 2026';
+export const LEGAL_LAST_UPDATED = '30 November 2026';
 
 export const PLACEHOLDERS = {
   COMPANY: { env: 'LEGAL_COMPANY_NAME', label: '[COMPANY LEGAL NAME]' },
@@ -51,7 +51,10 @@ const PRIVACY = {
         'We collect what you give us (your profile, posts, prayers, messages and uploads) and a small amount of technical information needed to run the app.',
         'Your Bible reading, notes and many settings are stored on your phone. When you sign in, some of it is synced to our servers so it follows you to a new phone.',
         'Some features use AI run by our hosting provider, Cloudflare. AI answers can be wrong and are not pastoral, medical or professional advice.',
-        'Ads are shown by Google AdMob. The app asks AdMob for **non-personalised** ads only.',
+        'Ads are shown by Google AdMob, with AppLovin as a backup network. The app asks AdMob for **non-personalised** ads only.',
+        'Payments are handled by **Paystack**, and BibleNestra Plus is billed by **Google Play** or the **App Store**. We never see or store your card details.',
+        'If you receive money through BibleNestra (donations, gift earnings, membership income or commissions), we ask for an identity number and bank details before paying you.',
+        'Find Love is optional and only for adults. It has its own profile, separate from your main one.',
         'We do not sell your personal information.',
         'You can delete your account and its data at any time from the app, or by asking us. See [Delete your account](/delete-account).',
       ] }],
@@ -60,11 +63,11 @@ const PRIVACY = {
       id: 'collect', h: 'Information we collect',
       body: [
         { h3: 'Account and sign-in' },
-        'You sign in with an email code, an email and password, Google or Apple. Sign-in is handled by our provider **Clerk**, which stores your email address, your name and profile photo (if your Google or Apple account shares them) and, if you choose a password, a securely hashed version of it. We receive a Clerk account ID and, when your account is first created, your name and profile photo.',
+        'You sign in with an email code, an email and password, Google or Apple. Sign-in is handled by our provider **Clerk**, which stores your email address, your name and profile photo (if your Google or Apple account shares them) and, if you choose a password, a securely hashed version of it. We receive a Clerk account ID and, when your account is first created, your name and profile photo. We also keep your verified email address, so that your account can be recognised if you sign in a different way (for example with Google instead of an email code) and so payment receipts can reach you. From Google or Apple we receive only your name, email address and profile photo; we use them only to create and secure your account, and we do not access anything else in your Google or Apple account.',
         { h3: 'Your profile' },
-        'Display name, @handle, profile photo and banner, headline, bio, church, country, preferred Bible translation, chat availability and last-seen setting. Your device time zone offset is sent with each request so "today" matches your local day. If you joined through someone\'s invite link, we record who invited you.',
+        'Display name, @handle, profile photo and banner, headline, bio, church, denomination, country and city (typed by you), the interests you pick, preferred Bible translation, chat availability and last-seen setting. Your device time zone offset is sent with each request so "today" matches your local day. If you joined through someone\'s invite link, we record who invited you.',
         { h3: 'Content you create' },
-        'Posts, photos and videos, comments, reactions and saves; prayer requests (public, church-only, private or anonymous), prayer updates, "I am praying" and candles; event, community and group content; contest registrations, answers, submissions and votes; comments on videos; job posts and bids; member websites you submit; audio and books you upload to the media library; fundraisers and their supporting documents; and anything else you choose to post. Most of this is visible to other people, according to the audience you pick.',
+        'Posts, photos and videos, comments, reactions and saves; prayer requests (public, church-only, private or anonymous), prayer updates, "I am praying" and candles; event, community and group content; contest registrations, answers, submissions and votes; comments on videos; job posts and bids; member websites you submit; audio, music and books you upload to the media library; memberships you create or join, their lessons, answers to joining questions and reviews; My Scripture Journey goals, reading progress and community goals; fundraisers and their supporting documents; and anything else you choose to post. When you add a YouTube or Facebook video to a post, we store the link, its title and its preview picture, not the video itself. Most of this is visible to other people, according to the audience you pick.',
         { h3: 'Messages and chats' },
         'Direct and group messages, including text, photos, videos, voice notes, files, reactions, replies, pins and forwarded messages, plus read status, typing indicators and online / last-seen status (you can hide last seen in chat settings). Chats started through the Care network ("Talk to a Priest", "Talk to an Apostle") are ordinary chats. **Messages are encrypted in transit but are not end-to-end encrypted**: they are stored on our servers so they sync across your devices. When you send a web link in a chat, our server visits that link to build a preview card (title, description, picture); the website sees a request from our server, not from you.',
         { h3: 'Sermon Studio recordings' },
@@ -73,17 +76,27 @@ const PRIVACY = {
         'When you use Scripture Companion, the message you write about your situation is sent to our server and processed by AI models to choose scriptures and write explanations, encouragement and a prayer. **We do not store your message itself.** We do store, linked to your account: the themes and a short AI-generated summary of your situation, whether a crisis signal was detected, the scriptures chosen and the text the AI wrote (so a reply can be reopened), and the last ~50 verses you were given (so we don\'t repeat them). If a crisis signal is detected, we use the country in your profile, or else the country our network provider derives from your connection, to show the right helplines. Your Companion history is also kept on your phone. One-tap exegesis and Bible study tools send only the Bible passage, not personal information.',
         { h3: 'Bible study and activity' },
         'Notes, highlights, bookmarks, reading-plan progress, daily rhythm and streaks, game and quiz scores, course and devotional progress, media-library listening position and reminders. Some of these stay only on your phone; others are synced when you are signed in.',
-        { h3: 'Coins, gifts and rewards' },
-        'Your coin balance and a ledger of coins earned and spent (welcome coins, rewarded ads, games, bids, gifts, contest prizes), gifts you send and receive, and a daily count of rewarded ads you watched.',
-        { h3: 'Donations (Fund Me), if and when offered' },
-        'If donations are switched on, we record the amount, currency, the name you give (or "anonymous"), an optional message and the payment status. Card or bank details are entered on the payment provider\'s page and are **never received or stored by us**. For donations made without signing in, we keep a scrambled (hashed) form of your IP address for a short time to stop abuse.',
+        { h3: 'Find Love (optional dating profile)' },
+        'Find Love is only for people aged 18 or over, and you choose whether to join. If you do, we collect a separate profile: first name, date of birth (other members see your age, never the date), gender and who you are interested in, city and country (typed by you; we never collect your precise location), denomination, church involvement, what you are looking for, a short bio and prompt answers, your photos and your preferences. We also record likes, passes, matches, message requests, blocks and reports, and the coins and boosts you use. New photos are checked automatically by an AI model for nudity, violence, minors and whether a face is visible; anything unclear is reviewed by a person. If you ask for the **Verified** badge, you send a live selfie and a photo of a government ID. An AI model gives our staff an advisory comparison and a staff member decides. **Both images are deleted as soon as the decision is made.** Where our identity-check provider is switched on, you may instead be offered a check of your selfie against your BVN or NIN record; we keep only the ID type, its last 4 digits and the result.',
+        { h3: 'Coins, wallets, gifts and rewards' },
+        'Your wallet balances and a ledger of everything earned, bought, spent, received and withdrawn: Kingdom Coins (welcome coins, rewarded ads, games, bids, contest prizes), coins you buy (for gifts and Find Love), Fund Me credits, and gift earnings. We also record gifts you send and receive, feature unlocks, chat passes and a daily count of rewarded ads you watched.',
+        { h3: 'Purchases, subscriptions and donations' },
+        'When you buy coins or credits, join a paid membership, pay for a creator plan or a Find Love plan, or donate to a fundraiser, the payment is taken by **Paystack**. We record what you bought, the amount and currency, the email address for the receipt, the payment reference and its status. For donations we also record the name you give (or "anonymous") and an optional message. Card and bank details are entered on Paystack\'s page and are **never received or stored by us**. For donations made without signing in, we keep a scrambled (hashed) form of your IP address for a short time to stop abuse.',
+        '**BibleNestra Plus** is bought through Google Play or the App Store. The store handles the payment and tells us which plan you have, whether you are in a free trial, when it renews or ends and a purchase reference. We do not receive your card details or your store account password.',
+        { h3: 'Payouts and identity checks' },
+        'Before we pay money out to you (Fund Me donations, gift earnings, membership income, or Partner and Portfolio Manager commissions), we ask for: the type and number of an identity document (BVN, NIN or another national ID), your legal name, and your bank, account number and account name. Identity and account numbers are stored encrypted, and staff see only the last 4 digits unless they need the full number to make a payment. We check the account name with the bank through Paystack, and a staff member reviews every submission. Where our identity-check provider (Dojah) is switched on, the name on your BVN or NIN record is compared with the name you gave; the record itself is not stored.',
+        { h3: 'Invitations, Partner and Portfolio Managers' },
+        'If you join the Partner Manager or Portfolio Manager programme we keep your application answers, your invitation and landing-page links, the people who joined or paid through you, and your commissions and withdrawals.',
         { h3: 'Device and technical information' },
         { ul: [
           'A push notification token and your device platform (Android / iOS), so we can send notifications.',
           'Your IP address and basic request information, which our hosting provider (Cloudflare) processes to deliver the app, protect it from attacks and keep short-lived error logs.',
           'When you were last active (updated at most every 10 minutes) and whether you are online in chat.',
           'Daily counts of ad events per account (requested, shown, clicked), kept for 14 days to prevent abuse. Ad statistics for our dashboard are added up across all users and contain no personal information.',
+          'Which posts and videos you viewed (to count views fairly) and how often the subscription page was shown to you.',
         ] },
+        { h3: 'How your feed is ordered' },
+        'The "For you" feed is ordered using your activity inside BibleNestra: who you follow and chat with, your Find Love matches, the prayers you join, what you read and the interests you chose. This is done automatically, has no legal or similar effect on you, and uses no information from outside the app.',
         { h3: 'Phone permissions' },
         'The app asks for: **camera** and **photos** (to share pictures and videos), **microphone** (to record sermons and voice notes) and **notifications**. Each is used only when you use the related feature, and you can turn them off in your phone settings. The app does **not** access your location, contacts or call logs. Your country comes from your profile or, for helplines only, from your network connection.',
         { h3: 'Safety and moderation records' },
@@ -104,8 +117,11 @@ const PRIVACY = {
           ['AI features you choose to use (Scripture Companion, sermon notes, exegesis, quiz drafts for contest organisers)', 'Contract; and your explicit consent for any sensitive information you choose to share'],
           ['Showing crisis helplines when a message suggests you may be in danger', 'Your vital interests and our legitimate interest in keeping people safe'],
           ['Safety, moderation, preventing spam, fraud and abuse, enforcing our Terms', 'Legitimate interests (keeping the community safe); legal obligation where it applies'],
+          ['Find Love: showing your dating profile to other adult members, matching, photo checks and the Verified badge', 'Your explicit consent (you choose to join and can pause or delete the profile); legitimate interests in keeping members safe'],
           ['Showing ads that fund the free app, and counting ad rewards', 'Legitimate interests; consent where local law requires it for ads on your device'],
-          ['Processing donations and subscriptions, if and when offered', 'Contract; legal obligations (tax, accounting)'],
+          ['Processing purchases, subscriptions, donations, payouts and commissions', 'Contract; legal obligations (tax, accounting)'],
+          ['Checking identity and bank details before paying money out', 'Legal obligation and our legitimate interest in preventing fraud and money laundering'],
+          ['Ordering your feed and suggestions using your activity in the app', 'Legitimate interests (showing relevant content)'],
           ['Improving the app using aggregated usage counts', 'Legitimate interests'],
           ['Complying with law and responding to lawful requests', 'Legal obligation'],
         ] },
@@ -116,7 +132,7 @@ const PRIVACY = {
     {
       id: 'ai', h: 'AI features',
       body: [
-        'Scripture Companion, sermon transcripts and notes, one-tap exegesis and AI quiz drafts use AI models (Meta Llama, OpenAI Whisper and BAAI embedding models) run on **Cloudflare Workers AI**, our hosting provider. Your input is sent to those models only to produce your answer. We do not use your messages to train AI models, and the models run on Cloudflare under Cloudflare\'s customer terms (see Cloudflare\'s privacy policy for how it handles data it processes for us).',
+        'Scripture Companion, sermon transcripts and notes, one-tap exegesis, AI quiz drafts and the Find Love photo checks use AI models (Meta Llama text and vision models, OpenAI Whisper and BAAI embedding models) run on **Cloudflare Workers AI**, our hosting provider. When Scripture Companion reads a reply aloud, the speech is produced on your phone. Your input is sent to those models only to produce your answer. We do not use your messages to train AI models, and the models run on Cloudflare under Cloudflare\'s customer terms (see Cloudflare\'s privacy policy for how it handles data it processes for us).',
         'AI output can be inaccurate, incomplete or unsuitable. It is **not** pastoral, medical, psychological, legal or financial advice, and it is not a substitute for your church, a doctor or a counsellor. If you are in danger or thinking about harming yourself, contact your local emergency number or a helpline straight away — the app shows helplines when it detects this, but it may not always detect it.',
       ],
     },
@@ -124,7 +140,7 @@ const PRIVACY = {
       id: 'share', h: 'Who we share information with',
       body: [
         { h3: 'Other users' },
-        'Your profile and anything you post publicly can be seen by other users, and some content (such as approved fundraiser pages, contest certificates and invite pages) can be seen on the web by anyone with the link. Prayers marked anonymous do not show your name to other users. Chat messages are seen by the people in that chat.',
+        'Your profile and anything you post publicly can be seen by other users, and some content (such as approved fundraiser pages, contest certificates and invite pages) can be seen on the web by anyone with the link. Prayers marked anonymous do not show your name to other users. Chat messages are seen by the people in that chat. Your Find Love profile is shown only to other Find Love members who fit both people\'s preferences, never to people you have blocked. Gifts you receive can appear on your profile\'s gifts wall, membership reviews show your name, and community reading goals show your progress to the group unless you hide your numbers. If you run a membership or a fundraiser, you can see the people who joined or gave (donors can choose to be anonymous).',
         { h3: 'Service providers (processors)' },
         'We use these companies to run the app. They process data on our instructions and under contracts that protect it:',
         { ul: [
@@ -132,14 +148,15 @@ const PRIVACY = {
           '**Neon**: our Postgres database, which stores your account, content and messages.',
           '**Clerk, Inc.**: sign-in, account security, email codes and password resets.',
           '**Expo** (650 Industries, Inc.): sending push notifications to your device.',
-          '**Google** (Google LLC / Google Ireland): Firebase Cloud Messaging delivers notifications on Android; Google Sign-In if you choose it; Google Play distributes the app (and will process subscription payments if Plus is offered).',
-          '**Apple**: Sign in with Apple if you choose it, and push delivery on iPhone.',
-          '**Google AdMob**: shows ads in the app (see "Ads" below).',
-          '**YouTube** (Google): videos and live services in the app are played with YouTube\'s embedded player, and our server checks YouTube for live broadcasts on channels we feature.',
-          '**Payment providers** (for example Stripe or Paystack), only if and when donations or payments are switched on.',
+          '**Google** (Google LLC / Google Ireland): Firebase Cloud Messaging delivers notifications on Android; Google Sign-In if you choose it; Google Play distributes the app and bills BibleNestra Plus on Android.',
+          '**Apple**: Sign in with Apple if you choose it, push delivery on iPhone, and App Store billing for BibleNestra Plus on iPhone.',
+          '**Paystack**: takes payments for coins, credits, memberships, creator plans, Find Love plans and donations, confirms bank account names, and sends payouts.',
+          '**Dojah**: identity checks against BVN or NIN records, only where this is switched on.',
+          '**Google AdMob** and **AppLovin**: show ads in the app (see "Ads" below).',
+          '**YouTube** (Google) and **Facebook** (Meta): videos and live services are played with their embedded players, and our server checks YouTube for live broadcasts on channels we feature and reads the public title and picture of a video link you share.',
         ] },
         { h3: 'Content services your phone talks to directly' },
-        'To show Bible texts, commentaries and word studies, the app downloads them from public services such as the Free Use Bible API (bible.helloao.org) and bolls.life. These services receive your IP address and the passage requested, like any website. Videos you open from YouTube, websites opened in the in-app browser and links to opportunities or helplines are run by those third parties under their own privacy policies.',
+        'To show Bible texts, commentaries and word studies, the app downloads them from public services such as the Free Use Bible API (bible.helloao.org) and bolls.life. These services receive your IP address and the passage requested, like any website. Books in the Christian Books Library come from public collections such as Project Gutenberg and the Christian Classics Ethereal Library. Videos you play from YouTube or Facebook, websites opened in the in-app browser and links to opportunities or helplines are run by those third parties under their own privacy policies.',
         { h3: 'Legal and safety reasons' },
         'We may share information if the law requires it, to respond to valid legal requests, or where we believe in good faith it is needed to protect someone\'s life or safety, to prevent fraud or abuse, or to protect our rights and users.',
         { h3: 'Business changes' },
@@ -150,8 +167,9 @@ const PRIVACY = {
     {
       id: 'ads', h: 'Ads',
       body: [
-        'BibleNestra is free and is supported by ads from **Google AdMob**. The app requests **non-personalised ads only**, so ads are not chosen based on your profile or activity in other apps. Even for non-personalised ads, Google may use your device\'s advertising ID, IP address and similar information to limit how often you see an ad, measure performance and fight fraud. You can reset or delete your advertising ID in your phone\'s settings. Learn more in [Google\'s privacy policy](https://policies.google.com/privacy) and [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites).',
-        'When you choose to watch a rewarded ad (for example to earn coins), Google tells our server that the ad was completed so we can give you the reward.',
+        'BibleNestra is free to use and is supported by ads from **Google AdMob**, with **AppLovin MAX** as a backup network for full-screen ads when AdMob has none to show. We also show our own notices about BibleNestra features. The app requests **non-personalised ads only** from AdMob, so those ads are not chosen based on your profile or activity in other apps. Even for non-personalised ads, the ad networks may use your device\'s advertising ID, IP address and similar information to limit how often you see an ad, measure performance and fight fraud. You can reset or delete your advertising ID in your phone\'s settings. Learn more in [Google\'s privacy policy](https://policies.google.com/privacy), [how Google uses information from apps that use its services](https://policies.google.com/technologies/partner-sites) and [AppLovin\'s privacy policy](https://www.applovin.com/privacy/).',
+        'We never give ad networks your prayers, messages, Find Love profile, identity details or anything else you write in the app.',
+        'When you choose to watch a rewarded ad (for example to earn coins or unlock a feature), Google tells our server that the ad was completed so we can give you the reward.',
       ],
     },
     {
@@ -168,7 +186,9 @@ const PRIVACY = {
         '**Scripture Companion records** (themes, AI summary, chosen verses and AI replies): kept with your account until you delete it; the list of recently given verses is limited to about 50.',
         '**Ad abuse counters**: 14 days. **Unfinished video uploads**: cleaned up after about a day.',
         '**Server and error logs**: a short period set by our hosting provider.',
-        '**Records we must keep by law** (for example payment and tax records, if payments are switched on) and **moderation records** needed to keep the community safe may be kept longer, but only as long as needed.',
+        '**Find Love verification images** (selfie and ID photo): deleted as soon as a staff member approves or rejects the request. Messages in closed or declined Find Love conversations are removed after a set period.',
+        '**Identity and bank details for payouts**: kept while you can receive payouts, and erased with your account.',
+        '**Records we must keep by law** (for example payment, payout and tax records) and **moderation records** needed to keep the community safe may be kept longer, but only as long as needed. Paystack, Google Play and the App Store keep their own records of your payments under their own policies.',
         'Copies in our providers\' backups are overwritten on their normal backup cycle.',
       ] }],
     },
@@ -203,19 +223,19 @@ const PRIVACY = {
     {
       id: 'children', h: 'Children',
       body: [
-        'BibleNestra is not intended for children under **13**, and we do not knowingly allow them to create an account. In the European Union and the UK, if you are under the age at which you can consent to online services in your country (up to 16), you need a parent\'s or guardian\'s permission. Users under 18 should use the app with a parent\'s or guardian\'s involvement. The Family mode in the app keeps child profiles on the parent\'s device only; children should not have their own account. If you believe a child under 13 has given us personal information, contact {{EMAIL}} and we will delete it.',
+        'BibleNestra is not intended for children under **13**, and we do not knowingly allow them to create an account. In the European Union and the UK, if you are under the age at which you can consent to online services in your country (up to 16), you need a parent\'s or guardian\'s permission. Users under 18 should use the app with a parent\'s or guardian\'s involvement. **Find Love, and receiving payouts or commissions, are only for people aged 18 or over**; Find Love checks your date of birth every time the profile is saved. The Family mode in the app keeps child profiles on the parent\'s device only; children should not have their own account. If you believe a child under 13 has given us personal information, contact {{EMAIL}} and we will delete it.',
       ],
     },
     {
       id: 'delete', h: 'Deleting your account',
       body: [
-        'You can delete your account at any time in the app (**Profile → Account → Delete my account**). This permanently erases your profile, posts, prayers, comments, messages you sent, uploads, recordings, coins and other data linked to your account from our database and storage, and deletes your sign-in account at Clerk. If you can\'t use the app, email {{EMAIL}} from the address you signed in with. Full details are on our [account deletion page](/delete-account).',
+        'You can delete your account at any time in the app (**Profile → Account → Delete my account**). This permanently erases your profile, posts, prayers, comments, messages you sent, uploads, recordings, Find Love profile and photos, wallet balances, identity and bank details and other data linked to your account from our database and storage, and deletes your sign-in account at Clerk. Deleting your account does **not** cancel a BibleNestra Plus subscription billed by Google Play or the App Store: cancel it in your store account first. If you own a fundraiser that has received donations, contact us so the money is handled properly before the account is removed. If you can\'t use the app, email {{EMAIL}} from the address you signed in with. Full details are on our [account deletion page](/delete-account).',
       ],
     },
     {
       id: 'links', h: 'Other websites and services',
       body: [
-        'The app can open YouTube videos, member websites, opportunity listings, Bible resources and helpline directories. Member websites open in an in-app browser but are run by their owners, not by us. Those sites may use cookies and collect information under their own privacy policies, which we do not control.',
+        'The app can open YouTube and Facebook videos, Paystack\'s payment page, member websites, opportunity listings, Bible resources and helpline directories. Member websites open in an in-app browser but are run by their owners, not by us. Those sites may use cookies and collect information under their own privacy policies, which we do not control.',
       ],
     },
     {
@@ -246,7 +266,7 @@ const TERMS = {
     {
       id: 'service', h: 'What BibleNestra is',
       body: [
-        'BibleNestra is a Christian app for reading and studying the Bible, prayer, encouragement and community. It includes Bible reading and study tools, AI-assisted features, a social feed, a prayer wall, chats and groups, a Care network, videos and live services, a media library, contests and games, a jobs and opportunities board, member websites, coins and gifts, and (if and when offered) fundraising and subscriptions. Features may change, be added or be removed over time.',
+        'BibleNestra is a Christian app for reading and studying the Bible, prayer, encouragement and community. It includes Bible reading and study tools, AI-assisted features, a social feed with videos and music, a prayer wall, chats and groups, a Care network, live services, a media library and Christian books, training videos, contests and games, a jobs and opportunities board, member websites, paid memberships run by churches and creators, Find Love (optional Christian dating for adults), coins and gifts, Fund Me fundraising, Partner and Portfolio Manager programmes, and the BibleNestra Plus subscription. Features may change, be added or be removed over time.',
       ],
     },
     {
@@ -254,6 +274,7 @@ const TERMS = {
       body: [{ ul: [
         'You must be at least **13 years old** to create an account.',
         'If you are under 18, or under the age of digital consent in your country (up to 16 in parts of the EU), you may only use BibleNestra with the permission and involvement of a parent or guardian, who accepts these terms for you.',
+        'You must be **18 or over** to use Find Love, to run a paid membership or fundraiser, or to receive payouts or commissions.',
         'You may not use BibleNestra if we have previously banned you, or if the law forbids you from using it.',
       ] }],
     },
@@ -276,7 +297,7 @@ const TERMS = {
           'spam, send chain messages, or use bots or automated means to use the app;',
           'share someone else\'s private information, or photos or recordings of them, without permission;',
           'impersonate others or falsely claim to be a verified priest, pastor or ministry;',
-          'upload content you do not have the right to share (for example copyrighted sermons, songs, books or videos without permission);',
+          'upload content you do not have the right to share (for example copyrighted sermons, songs, books or videos without permission). Videos from YouTube or Facebook are shared as links that play in their own players; do not download and re-upload other people\'s videos;',
           'interfere with, hack, scrape or overload the app, or get around our limits or safety features.',
         ] },
         'Respectful discussion of different beliefs and traditions is welcome. Please disagree graciously.',
@@ -323,33 +344,65 @@ const TERMS = {
     {
       id: 'coins', h: 'Coins, gifts and rewards',
       body: [{ ul: [
-        'Coins, gifts, flames, badges and other virtual items are a **limited, non-transferable licence** to use features inside BibleNestra. They are **not money, have no cash value**, cannot be exchanged for cash, and cannot be sold or traded outside the app, unless we clearly say otherwise in the app for a specific feature.',
-        'You may earn coins (for example welcome coins, rewarded ads, games and contests) and spend them (for example on bids or gifts). When you send a gift, part of its coin value may be credited to the creator, as shown in the app.',
+        'Coins, credits, gifts, flames, badges, boosts and other virtual items are a **limited, non-transferable licence** to use features inside BibleNestra. They are **not money, have no cash value**, cannot be exchanged for cash, and cannot be sold or traded outside the app. The only exception is **gift earnings**, described below.',
+        'You may earn Kingdom Coins (for example welcome coins, rewarded ads, games and contests) and spend them (for example on bids, feature unlocks or chat passes). You may buy other coins and credits (for gifts, Find Love features and publishing fundraisers) at the price shown in the app.',
+        'When you send a gift, BibleNestra keeps a commission and the rest is credited to the person who received it as gift earnings, as shown in the app. Gift earnings can be withdrawn as money only where the app offers withdrawals, after we approve you for the creator programme, after your identity and bank details pass our checks, and subject to the minimum amounts and waiting periods shown in the app.',
         'We may change how coins are earned or priced, set limits, and correct mistakes. Coins may be removed if obtained by cheating, abuse or error, and are lost if your account is deleted or banned.',
       ] }],
     },
     {
-      id: 'payments', h: 'Subscriptions, purchases and donations (if and when offered)',
+      id: 'payments', h: 'Subscriptions, purchases and payments',
       body: [
-        'Paid features are not live yet. If and when we offer them: **BibleNestra Plus** subscriptions and **coin packs** will be sold through Google Play (or the App Store). Subscriptions renew automatically until you cancel in your store account. Prices, billing periods and refunds follow the store\'s terms and the price shown at purchase. Purchased coins follow the coin rules above and are not refundable except where the store\'s terms or the law require. **Fund Me donations** will be processed by a payment provider. A platform fee may apply and will be shown before you pay. We will update these terms with any extra details before payments go live.',
+        { h3: 'BibleNestra Plus' },
+        '**BibleNestra Plus** is sold only through **Google Play** and the **App Store**, as a weekly, monthly or yearly plan. Where a free trial is offered (currently 3 days for new subscribers), you are charged when the trial ends unless you cancel before then. Plus renews automatically at the end of each period until you cancel in your store account; deleting the app or your BibleNestra account does not cancel it. Prices can differ by country and are shown before you buy. Billing, cancellation and refunds are handled by the store under its own terms.',
+        { h3: 'Everything else' },
+        'Coin and credit packs, paid memberships, creator plans, Find Love plans and Fund Me donations are paid through **Paystack**, our payment provider, on its secure page. The price, currency and any fee are shown before you pay. Plans that renew (memberships, creator plans, Find Love plans) renew at the end of each period until you turn renewal off in the app; when you do, you keep access until the period you paid for ends.',
+        { h3: 'Refunds' },
+        'Coins, credits, boosts and other digital items are delivered at once and are **not refundable** once used, except where the law gives you a right to a refund or the payment was made in error. If something went wrong with a payment, contact {{EMAIL}} with the payment reference and we will look into it. For BibleNestra Plus, ask Google Play or the App Store.',
+        { h3: 'Free use' },
+        'You do not have to buy anything to use BibleNestra. Free accounts see ads, including in chats and connections, and have limits on some features (for example the number of new chats). The app may show the subscription page from time to time, including when you return to the app.',
       ],
+    },
+    {
+      id: 'memberships', h: 'Memberships and creators',
+      body: [
+        'Churches, ministries and creators can run memberships with lessons, groups and other content, free or paid. **The creator, not BibleNestra, is responsible for what a membership offers and delivers.** Read the description before you join. If you cancel, renewal stops and you keep access until the end of the period you paid for.',
+        'If you run a membership: you must have the right to everything you publish, describe it honestly and deliver what you promise. You choose a creator plan (Free, Standard or Premium), which sets the fee taken when you withdraw your income; the current fees are shown in the app. Withdrawals need approved identity and bank details and may be refused or delayed where we suspect fraud, chargebacks or a breach of these terms. A membership with paying members cannot simply be deleted; contact us. You are responsible for any tax on what you earn.',
+      ],
+    },
+    {
+      id: 'findlove', h: 'Find Love',
+      body: [{ ul: [
+        'Find Love is optional and only for people aged **18 or over** who are free to enter a relationship. Give your real first name, age and photos of yourself.',
+        'We check photos and act on reports, and a **Verified** badge means a person passed our photo and ID check on the day it was done. **We do not run background checks** and cannot guarantee anyone\'s identity, intentions, marital status or behaviour.',
+        'Stay safe: keep conversations in the app until you trust someone, meet in public places, tell a friend, and **never send money, bank details or intimate images** to someone you met here. Report anyone who asks.',
+        'Likes, boosts, extra swipes, message bundles and similar features cost coins and are used up when you use them. They change who sees you first, but never override another member\'s preferences or blocks. We do not promise matches or replies.',
+        'We may hide, pause or ban a dating profile that breaks these terms, without refund of coins already used.',
+      ] }],
     },
     {
       id: 'fundme', h: 'Fund Me fundraisers',
       body: [
         'Fundraisers are reviewed before they go live, but **we do not verify every claim and do not guarantee how donations are used.** Fundraiser owners must tell the truth, use donations only for the stated purpose and follow the law, including tax and charity rules where they live. Donors give at their own risk and should only give to people and causes they trust. We may pause, remove or refuse any fundraiser.',
+        'Publishing a fundraiser may cost Fund Me credits. A BibleNestra fee and the payment provider\'s processing fee are taken from each donation (or added, if the donor chooses to cover them); both are shown before the donor pays. Donations are held for a short period before they can be paid out, and are paid only to a bank account in the organiser\'s own legal name after identity checks. We may refund donors, hold or reverse a payout where we suspect fraud, a chargeback or a breach of these terms.',
+      ],
+    },
+    {
+      id: 'partners', h: 'Partner and Portfolio Managers',
+      body: [
+        'Partner Managers and Portfolio Managers are invited members who promote BibleNestra and earn commission on qualifying payments by the people they bring in. The commission rates are set by BibleNestra, shown in your dashboard, and may be changed for future payments. Commission is not earned on payments that are refunded, reversed or fraudulent. Withdrawals need approved identity and bank details. You are an independent promoter, **not our employee or agent**, must not make misleading claims or spam, and are responsible for your own taxes. We may end your participation at any time.',
       ],
     },
     {
       id: 'ads', h: 'Ads',
       body: [
-        'BibleNestra is free because it shows ads from Google AdMob. We try to keep ads appropriate for a Christian audience, but we do not control every ad and do not endorse advertisers. Rewarded ads give the rewards shown in the app only when the ad network confirms the ad was completed.',
+        'BibleNestra is free to use because it shows ads, from Google AdMob and AppLovin and from BibleNestra itself. We try to keep ads appropriate for a Christian audience, but we do not control every ad and do not endorse advertisers. Rewarded ads give the rewards shown in the app only when the ad network confirms the ad was completed.',
       ],
     },
     {
       id: 'thirdparty', h: 'Third-party content, websites and videos',
       body: [
-        'BibleNestra shows content from others: Bible translations and commentaries from public sources, YouTube videos and live streams, member websites opened in the in-app browser, and links to opportunities and helplines. These belong to their owners and are governed by their own terms (for example [YouTube\'s Terms of Service](https://www.youtube.com/t/terms)). We do not control them and are not responsible for them. Approval of a member website means it met our basic checks, not that we endorse it.',
+        'BibleNestra shows content from others: Bible translations, commentaries and books from public sources, YouTube and Facebook videos and live streams played in their own players, member websites opened in the in-app browser, and links to opportunities and helplines. These belong to their owners and are governed by their own terms (for example [YouTube\'s Terms of Service](https://www.youtube.com/t/terms)). We do not control them and are not responsible for them. Approval of a member website means it met our basic checks, not that we endorse it.',
       ],
     },
     {
@@ -442,6 +495,15 @@ const DELETE = {
         'Sermon recordings, transcripts and notes; media-library uploads; fundraisers and their documents.',
         'Bible notes, highlights, bookmarks, plan progress, reminders and streaks synced to our servers.',
         'Scripture Companion records, coins and coin history, gifts, contest entries, job posts and bids, notifications and push tokens.',
+        'Your Find Love profile, photos, likes and matches.',
+        'Your wallet balances, memberships you joined, and the identity and bank details you gave for payouts. **Unused coins, credits and earnings that have not been withdrawn are lost**, so withdraw what you can first.',
+      ] }],
+    },
+    {
+      id: 'before', h: 'Before you delete',
+      body: [{ ul: [
+        '**BibleNestra Plus**: deleting your account does not cancel a subscription billed by Google Play or the App Store. Cancel it in your store account first (Play Store → Payments and subscriptions, or iPhone Settings → your name → Subscriptions).',
+        '**Fundraisers that have received donations** and **memberships with paying members**: email us instead, so donors, members and payouts are handled properly.',
       ] }],
     },
     {
@@ -450,7 +512,8 @@ const DELETE = {
         'Information on **your phone** (Bible Chat and Companion history, offline notes, settings) stays until you erase it in the app (Profile → Account → Reset local data) or uninstall BibleNestra.',
         'A deletion record with the date and outcome, but **no personal details**, so we can show that the request was completed.',
         'Reports about you, and moderators\' records of actions taken against content or accounts, where needed to keep the community safe or to meet legal duties.',
-        'Payment and tax records, if payments are switched on, for as long as the law requires.',
+        'Payment, payout and tax records that the law requires us to keep, and the records Paystack, Google Play and the App Store hold about your payments under their own policies.',
+        'Donations you gave to other people\'s fundraisers stay in their totals, without your account attached.',
         'Copies in our providers\' backups, until they are overwritten on their normal backup cycle.',
         'Content other people already shared or saved outside BibleNestra (for example screenshots).',
       ] }],
